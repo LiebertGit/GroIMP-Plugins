@@ -1,0 +1,72 @@
+<?xml version = "1.0" encoding="UTF-8"?>	
+<plugin
+    id="de.grogra.imp3d.advancedselection"
+    version="0.3"
+    xmlns="http://grogra.de/registry">
+
+    <import plugin="de.grogra.imp3d"/>
+    <import plugin="de.grogra.imp"/>
+	<import plugin="de.grogra.rgg"/>
+	<import plugin="de.grogra.pf"/>
+	<import plugin="de.grogra.xl.impl"/>
+	<import plugin="de.grogra.math"/>
+	<import plugin="de.grogra.vecmath"/>
+  
+    <library file="advancedSelection.jar" prefixes="{	
+		de.grogra.imp3d.advancedselection.aggregation,
+		de.grogra.imp3d.advancedselection.dialogs,
+		de.grogra.imp3d.advancedselection.navigation,
+		de.grogra.imp3d.advancedselection.objects,
+		de.grogra.imp3d.advancedselection.selection,
+		de.grogra.imp3d.advancedselection.selection.impl,
+		de.grogra.imp3d.advancedselection.spatialpartition,
+		}"/>
+	
+	<registry>
+		<ref name="objects">
+			<resdir name="aggregations"/>
+		</ref>
+	
+		<ref name="ui">
+			<ref name="eventfactory3d">
+				<vieweventfactory name="selectionnavigator" class="de.grogra.imp3d.advancedselection.navigation.AdvancedSelectionEventFactory"/>
+			</ref>
+
+			<ref name="panels">				
+				<ref name="3d">
+					<ref name="view">
+						<ref name="menu">
+							<ref name="src">
+								<directory name="selection">
+									<command name="ancestor" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByAncestor"/>
+									<command name="degree" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByDegreeInterval"/>
+									<command name="interval" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByAxisInterval"/>
+									<command name="primitive" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByPrimitiveVolume"/>
+									<directory name="plane">
+										<command name="over" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByPlaneOver"/>
+										<command name="under" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByPlaneUnder"/>
+									</directory>
+									<command name="aggchildren" run="de.grogra.imp3d.advancedselection.selection.Commands.selectAggregationChildren"/>
+									<command name="ntype" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByNType"/>
+									<command name="parentNType" run="de.grogra.imp3d.advancedselection.selection.Commands.selectByParentNType"/>
+									<command name="delete" run="de.grogra.imp3d.advancedselection.selection.Commands.deleteSelectedNodes"/>
+								</directory>
+								<directory name="aggregation">
+									<command name="aggregate" run="de.grogra.imp3d.advancedselection.aggregation.Commands.aggregateSelected"/>
+									<command name="aggaggregations" run="de.grogra.imp3d.advancedselection.aggregation.Commands.aggregateAggregations"/>
+									<directory name="partition">
+										<command name="degree" run="de.grogra.imp3d.advancedselection.aggregation.Commands.aggregateDegreeSpatialPartition"/>
+										<command name="interval" run="de.grogra.imp3d.advancedselection.aggregation.Commands.aggregatePlaneSpatialPartition"/>
+										<command name="cubic" run="de.grogra.imp3d.advancedselection.aggregation.Commands.aggregateRectangleSpatialPartition"/>
+									</directory>
+								</directory>
+							</ref>
+						</ref>
+					</ref>
+				</ref>
+			</ref>
+		</ref>
+	</registry>
+	
+
+</plugin>

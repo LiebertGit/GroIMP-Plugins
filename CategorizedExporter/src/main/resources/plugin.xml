@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+	id="de.grogra.categorizedExporter"
+	version="0.4"
+	xmlns="http://grogra.de/registry">
+
+	<library file="CategorizedExporter.jar"
+		prefixes="{de.grogra.categorizedExporter,de.grogra.categorizedExporter.obj,de.grogra.categorizedExporter.dxf}" />
+	  <import plugin="de.grogra.imp3d"/>
+	  <import plugin="de.grogra.xl.compiler"/>
+	  <import plugin="de.grogra.numeric"/>
+	  <import plugin="de.grogra.gpuflux"/>
+	<registry>
+		<ref name="io">
+			<ref name="filetypes">
+				 <ext name="objCatExport" extensions="{.obj}" mimeType="cat/obj"/>
+				 <ext name="plyCatExport" extensions="{.ply}" mimeType="cat/ply"/>
+				 <ext name="dxfCatExport" extensions="{.dxf}" mimeType="cat/dxf"/>
+			</ref>
+			<ref name="mimetypes">
+				<mimetype name="cat/obj"></mimetype>
+				<mimetype name="cat/ply"></mimetype>
+				<mimetype name="cat/dxf"></mimetype>
+				<ref name="application/x-java-jvm-local-objectref">
+					<filter name="objCatExport" inputClass="de.grogra.imp3d.View3D"
+						output="cat/obj; io=fwriter"
+						create="de.grogra.categorizedExporter.obj.OBJExport">
+						<eval name="de.grogra.imp3d.objects.Box"
+							create="de.grogra.categorizedExporter.obj.Box" />
+						<eval name="de.grogra.imp3d.objects.Cone"
+							create="de.grogra.categorizedExporter.obj.Cone" />
+						<eval name="de.grogra.imp3d.objects.Cylinder"
+							create="de.grogra.categorizedExporter.obj.Cylinder" />
+						<eval name="de.grogra.imp3d.objects.Frustum"
+							create="de.grogra.categorizedExporter.obj.Frustum" />
+						<eval name="de.grogra.imp3d.objects.MeshNode"
+							create="de.grogra.categorizedExporter.obj.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.NURBSSurface"
+							create="de.grogra.categorizedExporter.obj.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Parallelogram"
+							create="de.grogra.categorizedExporter.obj.Parallelogram" />
+						<eval name="de.grogra.imp3d.objects.Patch"
+							create="de.grogra.categorizedExporter.obj.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Plane"
+							create="de.grogra.categorizedExporter.obj.Plane" />
+						<eval name="de.grogra.imp3d.objects.Polygon"
+							create="de.grogra.categorizedExporter.obj.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Sphere"
+							create="de.grogra.categorizedExporter.obj.Sphere" />
+					</filter>
+					<filter name="dxfCatExport" inputClass="de.grogra.imp3d.View3D"
+						output="cat/dxf; io=fwriter"
+						create="de.grogra.categorizedExporter.dxf.DXFExport">
+						<eval name="de.grogra.imp3d.objects.Box"
+							create="de.grogra.categorizedExporter.dxf.Box" />
+						<eval name="de.grogra.imp3d.objects.Cone"
+							create="de.grogra.categorizedExporter.dxf.Cone" />
+						<eval name="de.grogra.imp3d.objects.Cylinder"
+							create="de.grogra.categorizedExporter.dxf.Cylinder" />
+						<eval name="de.grogra.imp3d.objects.Frustum"
+							create="de.grogra.categorizedExporter.dxf.Frustum" />
+						<eval name="de.grogra.imp3d.objects.MeshNode"
+							create="de.grogra.categorizedExporter.dxf.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.NURBSSurface"
+							create="de.grogra.categorizedExporter.dxf.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Parallelogram"
+							create="de.grogra.categorizedExporter.dxf.Parallelogram" />
+						<eval name="de.grogra.imp3d.objects.Patch"
+							create="de.grogra.categorizedExporter.dxf.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Polygon"
+							create="de.grogra.categorizedExporter.dxf.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Sphere"
+							create="de.grogra.categorizedExporter.dxf.Sphere" />
+					</filter>
+					<filter name="plyCatExport" inputClass="de.grogra.imp3d.View3D"
+						output="cat/ply; io=fwriter"
+						create="de.grogra.categorizedExporter.ply.PLYExport">
+						<eval name="de.grogra.imp3d.objects.Box"
+							create="de.grogra.categorizedExporter.ply.Box" />
+						<eval name="de.grogra.imp3d.objects.Cone"
+							create="de.grogra.categorizedExporter.ply.Cone" />
+						<eval name="de.grogra.imp3d.objects.Cylinder"
+							create="de.grogra.categorizedExporter.ply.Cylinder" />
+						<eval name="de.grogra.imp3d.objects.Frustum"
+							create="de.grogra.categorizedExporter.ply.Frustum" />
+						<eval name="de.grogra.imp3d.objects.MeshNode"
+							create="de.grogra.categorizedExporter.ply.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.NURBSSurface"
+							create="de.grogra.categorizedExporter.ply.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Parallelogram"
+							create="de.grogra.categorizedExporter.ply.Parallelogram" />
+						<eval name="de.grogra.imp3d.objects.Patch"
+							create="de.grogra.categorizedExporter.ply.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Plane"
+							create="de.grogra.categorizedExporter.ply.Plane" />
+						<eval name="de.grogra.imp3d.objects.Polygon"
+							create="de.grogra.categorizedExporter.ply.Polygonizable" />
+						<eval name="de.grogra.imp3d.objects.Sphere"
+							create="de.grogra.categorizedExporter.ply.Sphere" />
+					</filter>
+				</ref>
+			</ref>
+		</ref>
+	</registry>
+</plugin>

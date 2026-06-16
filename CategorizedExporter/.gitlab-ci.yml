@@ -1,0 +1,7 @@
+deploy:
+  script:
+    - 'cp ci_settings.xml /root/.m2/settings.xml'
+    - 'mvn deploy'
+  only:
+    - tags
+  image: maven:3.9.9-sapmachine-21

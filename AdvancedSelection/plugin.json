@@ -1,0 +1,46 @@
+[
+    {
+        "id" : "de.grogra.imp3d.selection",
+        "name" : "Advanced-Selection",
+        "description" : "The AdvancedSelection plugin provides 1) a set of tools for selecting nodes in the 3d view based on geometry/topology. 2) a navigation tool to ease the selection of nodes by hand in a complex graph. <br>You can get started by creating selections of nodes using the menu in the 3d view: 'selection>...'. <br>You can then aggregate nodes based on several criteria 'selection>aggregate>...'.<br>All aggregations are listed in the explorer panel 'panel>graph>aggregations'. <br>**Note: this plugin is still in developement**.",
+        "helpUrl": "https://gitlab.com/grogra/groimp/",
+        "vendor": "de.grogra",
+        "mainClass": "",
+        "versions" : {
+            "0.1" : {
+                "downloadUrl" : "https://gitlab.com/grogra/groimp-plugins/AdvancedSelection/-/package_files/123302832/download",
+                "libs" : {
+                },
+                "depends" : {
+                    "de.grogra.imp3d":"2.1.3",
+                    "de.grogra.rgg":"2.1.3",
+                    "de.grogra.xl.impl":"2.1.3",
+                    "de.grogra.math":"2.1.3",
+                    "de.grogra.vecmath":"2.1.3"
+                }
+            },
+            "0.2" : {
+                "downloadUrl" : "https://gitlab.com/grogra/groimp-plugins/AdvancedSelection/-/package_files/123649133/download",
+                "libs" : {
+                },
+                "depends" : {
+                    "de.grogra.imp3d":"2.1.3",
+                    "de.grogra.rgg":"2.1.3",
+                    "de.grogra.xl.impl":"2.1.3",
+                    "de.grogra.math":"2.1.3",
+                    "de.grogra.vecmath":"2.1.3"
+                }
+            },
+            "0.3" : {
+                "downloadUrl" : "https://gitlab.com/grogra/groimp-plugins/AdvancedSelection/-/package_files/198628838/download",
+                "libs" : {
+                },
+                "depends" : {
+                    "de.grogra.imp3d":"2.2",
+                    "de.grogra.rgg":"2.2"
+                }
+            }
+        }
+    }
+]
+

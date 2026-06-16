@@ -1,0 +1,48 @@
+[
+    {
+        "id" : "de.grogra.categorizedExporter",
+        "name" : "CategorizedExporter",
+        "description" : "This plugin enables the export of PLY and OBJ with respect of categorization (aggregations or multi-scale).<br> <br> Regarding PLY this leads to two additional properties for each vertex: the id of the object it self and a list of all id's of nodes that parents of this node which are connected by an REFINEMENT_EDGE as well as parents of the parents as long as all nodes are connected by refinement edges.<br>This is similar done for obj but due to lack of the format only for one category for each object.<br><br> The plugin adds two new export formats: <ul><li>cat/ply</li><li>cat/obj</li></ul>",
+        "helpUrl": "https://gitlab.com/grogra/groimp-plugins/categorizedExporter",
+        "vendor": "de.grogra",
+        "mainClass": "",
+        "versions" : {
+            "0.1" : {
+                "downloadUrl" : "https://gitlab.com/grogra/groimp-plugins/categorizedExporter/-/package_files/123784832/download",
+                "libs" : {
+                },
+                "depends" : {
+                    "de.grogra.imp3d":"2.1.3",
+                    "de.grogra.imp2d":"2.1.3"
+                }
+            },
+            "0.2" : {
+                "downloadUrl" : "https://gitlab.com/grogra/groimp-plugins/categorizedExporter/-/package_files/123845464/download",
+                "libs" : {
+                },
+                "depends" : {
+                    "de.grogra.imp3d":"2.1.3",
+                    "de.grogra.imp2d":"2.1.3"
+                }
+            },
+            "0.3" : {
+                "downloadUrl" : "https://gitlab.com/grogra/groimp-plugins/categorizedExporter/-/package_files/146224622/download",
+                "libs" : {
+                },
+                "depends" : {
+                    "de.grogra.imp3d":"2.1.3",
+                    "de.grogra.imp2d":"2.1.3"
+                }
+            },
+            "0.4" : {
+                "downloadUrl" : "https://gitlab.com/grogra/groimp-plugins/categorizedExporter/-/package_files/198626897/download",
+                "libs" : {
+                },
+                "depends" : {
+                    "de.grogra.imp3d":"2.2"
+                }
+            }            
+        }
+    }
+]
+

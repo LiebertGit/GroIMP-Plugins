@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <artifactId>GroIMP</artifactId>
+    <groupId>de.grogra</groupId>
+    <version>2.2</version>
+  </parent>
+
+  <artifactId>advancedSelection</artifactId>
+  <packaging>jar</packaging>
+  <version>0.3</version>
+
+  <name>advancedSelection</name>
+
+	<repositories>
+	  <repository>
+		<id>gitlab-maven</id>
+		<url>https://gitlab.com/api/v4/groups/55048746/-/packages/maven</url>
+	  </repository>
+	</repositories>
+
+	<properties>
+		<outputDirectory>/home/andrej/.grogra.de-platform/plugins</outputDirectory>
+	</properties>
+
+  <dependencies>
+  
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.11</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>de.grogra</groupId>
+      <artifactId>vecmath</artifactId>
+      <version>${groimp.core.version}</version>
+    </dependency>
+     <dependency>
+      <groupId>de.grogra</groupId>
+      <artifactId>platform.swing</artifactId>
+      <version>${groimp.core.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>de.grogra</groupId>
+      <artifactId>platform.core</artifactId>
+      <version>${groimp.core.version}</version>
+    </dependency>
+ 	<dependency>
+      <groupId>de.grogra</groupId>
+      <artifactId>xl.impl</artifactId>
+      <version>${groimp.core.version}</version>
+    </dependency>
+     <dependency>
+      <groupId>de.grogra</groupId>
+      <artifactId>rgg</artifactId>
+      <version>2.1.7</version>
+    </dependency>
+ 	<dependency>
+      <groupId>de.grogra</groupId>
+      <artifactId>imp3d</artifactId>
+      <version>${groimp.core.version}</version>
+    </dependency>
+     <dependency>
+      <groupId>de.grogra</groupId>
+      <artifactId>math</artifactId>
+      <version>${groimp.core.version}</version>
+    </dependency>
+
+     <dependency>
+     	<groupId>de.grogra</groupId>
+     	<artifactId>graph</artifactId>
+     	<version>2.2</version>
+     </dependency>
+     <dependency>
+     	<groupId>de.grogra</groupId>
+     	<artifactId>platform</artifactId>
+     	<version>2.2</version>
+     </dependency>
+     <dependency>
+     	<groupId>de.grogra</groupId>
+     	<artifactId>imp</artifactId>
+     	<version>2.2</version>
+     </dependency>
+  </dependencies>
+
+  <build>
+	  <finalName>${project.name}</finalName>
+	  <plugins>        
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+            </plugin>
+	  </plugins>
+  </build>
+</project>

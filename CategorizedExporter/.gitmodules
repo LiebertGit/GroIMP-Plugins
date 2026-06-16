@@ -1,0 +1,3 @@
+[submodule "categorizedExporter"]
+	path = categorizedExporter
+	url = https://gitlab.com/AndrejLie/categorizedExporter.git
